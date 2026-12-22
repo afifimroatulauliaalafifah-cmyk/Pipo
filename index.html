@@ -108,7 +108,7 @@ textarea{font:inherit;font-size:13px;width:100%;border:3px solid var(--ink);bord
 </style></head><body><div class="dec"><span style="left:6%;top:14%">☁️</span><span style="left:78%;top:8%;animation-delay:.6s">☁️</span><span style="left:88%;top:42%">⭐</span><span style="left:3%;top:50%;animation-delay:1s">✨</span><span style="left:90%;top:75%;animation-delay:.3s">🦋</span><span style="left:5%;bottom:34px">🌳</span><span style="right:6%;bottom:34px">🌷</span><span style="left:44%;bottom:34px">🌈</span></div><div id="app">
 <div class="top"><button class="chip" id="mu" onclick="toggleMute()">🎵 Musik</button><button class="chip mn" onclick="menuT()" aria-label="Menu">☰</button></div>
 <div class="pmn" id="pmn" onclick="menuT(0)"><div class="box" onclick="event.stopPropagation()">
-<button onclick="mgo('home')">🎒 Mode siswa (beranda)</button><button onclick="mgo('guru')">👩‍🏫 Mode guru</button><button onclick="mgo('pin')">🔑 Ganti sandi guru</button><button onclick="mgo('mu')">🎵 Musik hidup / mati</button></div></div>
+<button onclick="mgo('home')">🎒 Mode siswa (beranda)</button><button onclick="mgo('help')">🎬 Petunjuk penggunaan</button><button onclick="mgo('guru')">👩‍🏫 Mode guru</button><button onclick="mgo('pin')">🔑 Ganti sandi guru</button><button onclick="mgo('mu')">🎵 Musik hidup / mati</button></div></div>
 <div class="pmd" id="pmd" onclick="if(event.target==this)mclose()"><div class="card" id="pmb"></div></div>
 <div class="hero">
 <div id="pipo"><svg viewBox="0 0 100 100" aria-label="Karakter">
@@ -126,8 +126,11 @@ textarea{font:inherit;font-size:13px;width:100%;border:3px solid var(--ink);bord
 
 <section id="s-map" class="on"><h1>🌈 Petualangan Pipo di Negeri Koordinat ⭐</h1>
 <div id="mp"></div>
+<p style="text-align:center"><b>📚 Materi:</b> 🪞 Refleksi → 🚂 Translasi → 🕐 Rotasi → ⛰️ Dilatasi</p>
 
-<div class="card" style="text-align:center"><b>UIN KHAS Jember</b><br>Prodi Tadris Matematika<br><b>Mata kuliah: Media Pembelajaran</b><br><small>Disusun oleh:</small><br>Febianti Aidinil Fadhilah (252101070001)<br>Imro’atul Aulia Al Afifah (251101070006)<br>Wahyu Zidni Maghfiro (252101070004)</div><button class="btn" onclick="toForm()">Mulai petualangan</button></section>
+<div class="card" style="text-align:center"><b>UIN KHAS Jember</b><br>Prodi Tadris Matematika<br><b>Mata kuliah: Media Pembelajaran</b><br><small>Disusun oleh:</small><br>Febianti Aidinil Fadhilah (252101070001)<br>Imro’atul Aulia Al Afifah (251101070006)<br>Wahyu Zidni Maghfiro (252101070004)</div><p style="text-align:center;margin:6px 0"><a href="#" onclick="tgH();return false" style="color:var(--ink);font-weight:700;text-decoration:underline">Lihat petunjuk</a></p>
+<p id="hlnk" style="display:none;text-align:center;margin:0 0 10px"><a href="#" onclick="openVid('guru');return false" style="color:var(--ink);font-weight:700;text-decoration:underline">Untuk guru</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#" onclick="openVid('siswa');return false" style="color:var(--ink);font-weight:700;text-decoration:underline">Untuk siswa</a></p>
+<button class="btn" onclick="toForm()">Mulai petualangan</button></section>
 
 <section id="s-home" oninput="vf()"><h2>Perkenalan dulu, yuk!</h2>
 <div class="card"><div class="row"><input id="nm" maxlength="14" placeholder="Nama"><input id="kl" maxlength="10" placeholder="Kelas"></div>
@@ -159,6 +162,11 @@ textarea{font:inherit;font-size:13px;width:100%;border:3px solid var(--ink);bord
 <div class="card" style="text-align:center"><small>Kode kelas</small><div id="hc" style="font-size:44px;font-weight:800;letter-spacing:5px"></div><small>Murid mengisi kode ini lalu menekan “Gabung mabar guru”.</small></div>
 <div class="card" id="hl"></div><p id="hr2" style="text-align:center;font-weight:800"></p>
 <button class="btn" id="hb" onclick="hostNext()">▶️ Mulai mabar</button><button class="sm" onclick="closeMB()">‹ Tutup ruangan</button></section>
+<section id="s-help"><h2>🎬 Petunjuk penggunaan</h2><div class="card"><button class="btn" onclick="openVid('guru')">👩‍🏫 Penggunaan guru</button><button class="btn" onclick="openVid('siswa')" style="background:var(--b)">🧒 Penggunaan siswa</button></div><button class="btn" style="background:var(--mut)" onclick="backHelp()">‹ Kembali</button></section>
+<section id="s-vid"><h2 id="vt"></h2><video id="vp" controls playsinline preload="metadata" style="display:block;margin:0 auto;width:100%;max-height:68vh;border-radius:16px;border:3px solid var(--ink);background:#000"></video><p id="vm" style="font-weight:700;color:var(--a)"></p>
+<div class="row"><button class="chip" onclick="vsk(-10)">⏪ 10 detik</button><button class="chip" onclick="vsk(10)">10 detik ⏩</button></div>
+<div class="row" id="vsp"><button class="chip" data-x="0.5" onclick="vspd(0.5)">0.5×</button><button class="chip" data-x="1" onclick="vspd(1)">1×</button><button class="chip" data-x="1.5" onclick="vspd(1.5)">1.5×</button><button class="chip" data-x="2" onclick="vspd(2)">2×</button></div>
+<button class="btn" style="background:var(--mut)" onclick="closeVid()">‹ Kembali</button></section>
 </div>
 <script>
 let R=Math.random;const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.floor(R()*(b-a+1)),f=n=>(n<0?'−':'')+Math.abs(n),cs=p=>'('+f(p[0])+', '+f(p[1])+')';
@@ -179,7 +187,7 @@ if(k==0||k==8||k==10)sw(140,40,.12,'sine',0,.22);
 if(k==4||k==12)nz(.12,1500,.12);
 if(k%2==0){nz(.03,7000,.04);const m=MEL[b*8+k/2];if(m>=0)tn(hz(m),.14,'square',0,.04)}
 if(k%4==0||k==6||k==14)tn(hz(BAS[b]+(k==6||k==14?12:0)),.2,'triangle',0,.12)}
-function tick(){if(music&&!mute&&!document.hidden)try{step()}catch(e){}setTimeout(tick,15000/BPM)}tick();
+function tick(){if(music&&!mute&&!document.hidden&&!window.vidOn)try{step()}catch(e){}setTimeout(tick,15000/BPM)}tick();
 const EY='<g class="eye"><circle cx="36" cy="54" r="6" fill="#1D3557"/><circle cx="38" cy="52" r="2" fill="#fff"/></g><g class="eye"><circle cx="64" cy="54" r="6" fill="#1D3557"/><circle cx="66" cy="52" r="2" fill="#fff"/></g>',MO='<path class="mh" d="M40 72Q50 84 60 72" fill="#fff" stroke="#1D3557" stroke-width="3" stroke-linecap="round"/><path class="ms" d="M40 78Q50 68 60 78" fill="none" stroke="#1D3557" stroke-width="3" stroke-linecap="round"/>',SV=b=>'<svg viewBox="0 0 100 100" aria-label="Karakter">'+b+'</svg>',ST3='stroke="#1D3557" stroke-width="3"';
 const AN={cat:{n:'Kucing',e:'🐱',s:SV(`<polygon points="16,40 20,6 46,26" fill="#FFB627" ${ST3}/><polygon points="84,40 80,6 54,26" fill="#FFB627" ${ST3}/><ellipse cx="50" cy="58" rx="37" ry="33" fill="#FFB627" ${ST3}/>${EY}<circle cx="27" cy="68" r="5" fill="#FF8FA3" opacity=".7"/><circle cx="73" cy="68" r="5" fill="#FF8FA3" opacity=".7"/><polygon points="46,64 54,64 50,69" fill="#FF5E5B"/>${MO}<path d="M14 62l14 3M14 72l14-3M86 62l-14 3M86 72l-14-3" stroke="#1D3557" stroke-width="2" stroke-linecap="round"/>`)},
 dog:{n:'Anjing',e:'🐶',s:SV(`<ellipse cx="17" cy="44" rx="12" ry="22" fill="#8B5A2B" ${ST3} transform="rotate(15 17 44)"/><ellipse cx="83" cy="44" rx="12" ry="22" fill="#8B5A2B" ${ST3} transform="rotate(-15 83 44)"/><ellipse cx="50" cy="56" rx="35" ry="32" fill="#D9A066" ${ST3}/><ellipse cx="50" cy="72" rx="18" ry="13" fill="#F6E0BC" stroke="#1D3557" stroke-width="2"/>${EY}<ellipse cx="50" cy="65" rx="7" ry="5" fill="#1D3557"/>${MO}`)},
@@ -189,7 +197,7 @@ function setPet(t){$('#pipo').innerHTML=AN[t].s}
 function speak(t){return;if(mute||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.pitch=1.7;u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function toggleMute(){mute=!mute;try{if(AC){mute?AC.suspend():AC.resume()}}catch(e){}$('#mu').textContent=mute?'🔇 Musik mati':'🎵 Musik';if(mute&&window.speechSynthesis)speechSynthesis.cancel()}
 function say(t,m){$('#say').textContent=t;const e=$('#pipo');e.classList.remove('jump','shake','sad');void e.getBoundingClientRect();if(m=='ok')e.classList.add('jump');if(m=='no')e.classList.add('shake','sad')}
-function show(id){document.body.classList.toggle('m-ex',id=='learn');document.body.classList.toggle('m-qs',id=='play');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));scrollTo(0,0)}
+function show(id){if(id!='vid')vOff();document.body.classList.toggle('m-ex',id=='learn');document.body.classList.toggle('m-qs',id=='play');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));scrollTo(0,0)}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const SH=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function gen(l,i){let m;
@@ -399,6 +407,14 @@ t='<b>🏆 Ranking akhir</b>'+(L.length?L.map((x,i)=>{if(x[2]!==pv){rk=i+1;pv=x[
 h.innerHTML=t;const b=$('#hb');b.style.display=s.ph=='end'?'none':'';b.textContent=s.ph=='lobby'?'▶️ Mulai mabar':'⏹ Stop permainan'}
 /* ===== SANDI GURU, MENU, PWA ===== */
 addEventListener('beforeunload',e=>{const c=document.querySelector('section.on');if(c&&(c.id=='s-play'||(MB&&mbRun0&&!mbDone))){e.preventDefault();e.returnValue=''}});
+let helpPrev='s-map',vidFrom='s-help';function tgH(){const e=document.getElementById('hlnk');e.style.display=e.style.display=='none'?'':'none'}const VID={guru:['👩‍🏫 Penggunaan guru','video-guru.mp4'],siswa:['🧒 Penggunaan siswa','video-siswa.mp4']};
+function vOff(){const v=document.getElementById('vp');if(v&&!v.paused)v.pause();if(window.vidOn){window.vidOn=0;try{if(AC&&!mute&&!document.hidden)AC.resume()}catch(e){}}}
+function openHelp(){const c=document.querySelector('section.on');if(c&&c.id!='s-help'&&c.id!='s-vid')helpPrev=c.id;show('help')}
+function backHelp(){show(helpPrev.slice(2))}
+function openVid(k){const v=$('#vp'),d=VID[k];vidFrom=document.querySelector('section.on').id;if(vidFrom=='s-vid')vidFrom='s-help';$('#vt').textContent=d[0];$('#vm').textContent='';v.onerror=()=>{$('#vm').textContent='Video belum bisa dimuat. Pastikan HP terhubung internet.'};v.src=d[1];v.load();show('vid');window.vidOn=1;aoff();vspd(1);v.play().catch(()=>{})}
+function closeVid(){vOff();show(vidFrom.slice(2))}
+function vsk(n){const v=$('#vp');v.currentTime=Math.max(0,Math.min(v.duration||1e9,v.currentTime+n))}
+function vspd(x){const v=$('#vp');v.playbackRate=x;document.querySelectorAll('#vsp .chip').forEach(b=>b.style.outline=parseFloat(b.dataset.x)==x?'3px solid var(--ink)':'none')}
 function aoff(){try{if(AC&&AC.state=='running')AC.suspend();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)aoff();else try{if(AC&&!mute)AC.resume()}catch(e){}});
 addEventListener('pagehide',aoff);addEventListener('blur',()=>{if(document.hidden)aoff()});
@@ -414,10 +430,10 @@ if(ph(o)!==gPin())return pmsg('Sandi lama salah.');if(a.length<4)return pmsg('Sa
 try{localStorage.setItem('pipo_gp',ph(a))}catch(e){return pmsg('Browser ini menolak menyimpan sandi.')}
 $('#po').value=$('#pn1').value=$('#pn2').value='';pmsg('✅ Sandi berhasil diganti.','var(--b)')}
 function menuT(v){$('#pmn').classList.toggle('on',v===undefined?!$('#pmn').classList.contains('on'):!!v)}
-function mgo(k){menuT(0);const s=document.querySelector('section.on').id;if((k=='home'||k=='guru'||k=='pin')&&(s=='s-play'||(MB&&mbRun0&&!mbDone&&s=='s-learn')))return alert('Sedang bermain, tidak bisa kembali sampai selesai.');
+function mgo(k){menuT(0);const s=document.querySelector('section.on').id;if(k=='help'&&(s=='s-play'||s=='s-learn'||(MB&&mbRun0&&!mbDone)))return alert('Sedang bermain, tidak bisa membuka petunjuk sampai selesai.');if((k=='home'||k=='guru'||k=='pin')&&(s=='s-play'||(MB&&mbRun0&&!mbDone&&s=='s-learn')))return alert('Sedang bermain, tidak bisa kembali sampai selesai.');
 if(k=='home'){if(['s-learn','s-play','s-lobby','s-host','s-end'].includes(s)){if(s!='s-end'&&!confirm('Keluar dari permainan?'))return;location.reload()}else show('map')}
 else if(k=='guru'||k=='pin'){if(['s-learn','s-play','s-lobby'].includes(s))return alert('Selesaikan atau keluar dari permainan dulu.');toT();if(k=='pin')setTimeout(()=>{const c=$('#pcard');if(c&&window.gOK)c.scrollIntoView({behavior:'smooth'})},400)}
-else if(k=='mu')toggleMute();}
+else if(k=='mu')toggleMute();else if(k=='help')openHelp()}
 function svw(){const b=$('#sv'),d=$('#dm');if(b.dataset.o=='1'){stp(1);return}
 d.style.display='';d.innerHTML=grid(null,0,1);playAn(curE.m,curE.P);b.dataset.o=1;b.textContent=si==EX[cur.L].length-1?'Saya siap! 🚀':'Contoh berikutnya ›';d.scrollIntoView({behavior:'smooth',block:'center'})}
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
